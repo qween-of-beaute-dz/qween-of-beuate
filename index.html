@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qween of Beaute — العناية بالبشرة والجمال</title>
+  <style>
+    :root {
+      --bg: #0b090c;
+      --panel: #141016;
+      --card: #1d1720;
+      --accent: #e0b296;
+      --text: #f7f3f0;
+      --muted: #b8aeb6;
+      --whatsapp: #1fa855;
+      --border: rgba(224, 178, 150, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 9, 12, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      width: 44px; height: 44px; border-radius: 50%;
+      object-fit: cover; border: 1.5px solid var(--accent);
+    }
+    .brand-title { font-weight: 800; font-size: 16px; color: var(--accent); }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .wa-top {
+      background: var(--whatsapp); color: #fff; text-decoration: none;
+      padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .hero {
+      max-width: 1120px; margin: 22px auto 12px; padding: 0 16px;
+      text-align: center;
+    }
+    .hero-logo {
+      width: 140px; height: 140px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent); margin: 0 auto 14px; display: block;
+      box-shadow: 0 10px 30px rgba(0,0,0,.5);
+    }
+    .hero h1 { font-size: clamp(22px, 4vw, 34px); margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 16px; font-size: 14px; }
+    .hero-btn {
+      background: var(--accent); color: #0b090c; border: none;
+      padding: 11px 24px; border-radius: 10px; font-weight: 800; cursor: pointer;
+    }
+
+    .categories {
+      max-width: 1120px; margin: 18px auto; padding: 0 16px;
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    }
+    .cat-btn {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    .cat-btn.active { background: var(--accent); color: #0b090c; border-color: var(--accent); }
+
+    .grid {
+      max-width: 1120px; margin: 12px auto 40px; padding: 0 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .img-wrap { position: relative; aspect-ratio: 1 / 1; background: #141016; }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(11,9,12,.82); color: var(--accent); border: 1px solid var(--border);
+      font-size: 11px; padding: 3px 8px; border-radius: 999px; font-weight: 700;
+    }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-title { font-size: 14px; font-weight: 700; }
+    .card-price { color: var(--accent); font-weight: 800; font-size: 15px; }
+    .card-actions { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .btn {
+      border: none; border-radius: 8px; padding: 9px 8px;
+      font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .btn-order { background: var(--accent); color: #0b090c; }
+    .btn-details { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+
+    .overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,.78);
+      z-index: 100; align-items: center; justify-content: center; padding: 14px;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      background: var(--panel); border: 1px solid var(--accent); border-radius: 16px;
+      width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; padding: 18px;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn { background: none; border: none; color: var(--accent); font-size: 22px; cursor: pointer; }
+    .modal-img { width: 100%; max-height: 250px; object-fit: contain; border-radius: 10px; background: #0b090c; margin-bottom: 12px; }
+    .form-grid { display: grid; gap: 10px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    input, select {
+      width: 100%; padding: 10px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: 13px;
+    }
+    .summary {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; font-size: 13px; display: grid; gap: 4px;
+    }
+    .summary strong { color: var(--accent); }
+    .submit-wa {
+      background: var(--whatsapp); color: #fff; border: none; padding: 12px;
+      border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer;
+    }
+    .direct-wa {
+      display: block; text-align: center; margin-top: 8px; color: var(--accent);
+      text-decoration: none; font-size: 13px;
+    }
+
+    footer {
+      text-align: center; color: var(--muted); font-size: 13px;
+      border-top: 1px solid var(--border); padding: 20px 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img id="headerLogo" alt="Qween of Beaute" />
+      <div>
+        <div class="brand-title">Qween of Beaute</div>
+        <div class="brand-sub">العناية بالبشرة والجمال</div>
+      </div>
+    </div>
+    <a class="wa-top" href="https://wa.me/213661189191" target="_blank" rel="noopener noreferrer">واتساب</a>
+  </header>
+
+  <section class="hero">
+    <img id="heroLogo" class="hero-logo" alt="Qween of Beaute" />
+    <h1>كل ما تحتاجه بشرتك</h1>
+    <p>سيرومات، كريمات، عناية بالجسم، حماية من الشمس وباقات أصلية مع توصيل إلى الولايات المتوفرة.</p>
+    <button class="hero-btn" type="button" onclick="scrollToGrid()">شوف المنتجات</button>
+  </section>
+
+  <nav class="categories" id="categoriesBar"></nav>
+  <main class="grid" id="productsGrid"></main>
+
+  <div class="overlay" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="detTitle"></h3>
+        <button class="close-btn" type="button" onclick="closeDetails()" aria-label="إغلاق">✕</button>
+      </div>
+      <img id="detImg" class="modal-img" alt="" />
+      <p id="detDesc" style="color:var(--muted);font-size:13px;margin-bottom:10px;"></p>
+      <div id="detPrice" style="color:var(--accent);font-weight:800;margin-bottom:12px;"></div>
+      <div class="row-2">
+        <button class="btn btn-order" type="button" id="detOrderBtn">اطلب الآن</button>
+        <a class="wa-top" style="text-align:center;" id="detWaBtn" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="orderTitle">إتمام الطلب</h3>
+        <button class="close-btn" type="button" onclick="closeOrder()" aria-label="إغلاق">✕</button>
+      </div>
+      <form class="form-grid" id="orderForm" onsubmit="submitOrder(event)">
+        <div class="row-2">
+          <input type="text" id="firstName" placeholder="الاسم" required />
+          <input type="text" id="lastName" placeholder="اللقب" required />
+        </div>
+        <input type="tel" id="phone" placeholder="رقم الهاتف (مثال: 0661...)" required />
+        <select id="wilayaSelect" onchange="updateSummary()" required></select>
+        <input type="text" id="commune" placeholder="البلدية / العنوان الكامل" required />
+        <div class="row-2">
+          <select id="deliveryType" onchange="updateSummary()">
+            <option value="desk">مكتب التوصيل (Stop Desk)</option>
+            <option value="home">توصيل للمنزل (À domicile)</option>
+          </select>
+          <input type="number" id="qty" min="1" value="1" oninput="updateSummary()" required />
+        </div>
+        <div class="summary" id="orderSummary"></div>
+        <button class="submit-wa" type="submit">تأكيد وإرسال الطلب عبر واتساب</button>
+        <a class="direct-wa" id="modalDirectWa" target="_blank" rel="noopener noreferrer">تواصل مباشر مع المتجر</a>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    Qween of Beaute — للطلب والاستفسار: 0661189191
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "213661189191";
+    const IMG_EXTS = [".jpg", ".JPEG", ".jpeg", ".JPG", ".png", ".PNG", ".webp", ".WEBP"];
+    const BUILD_VERSION = "20261229-1";
+
+    const CATEGORIES = [
+      "الكل",
+      "العناية بالبشرة",
+      "العناية بالشعر",
+      "العناية بالجسم",
+      "الحماية من الشمس",
+      "الباكات والعروض"
+    ];
+
+    const PRODUCTS = [
+      { file: "01-vichy", name: "VICHY", price: 2900, cat: "العناية بالبشرة", desc: "عناية يومية بالبشرة من Vichy لترطيب وحماية فعالة." },
+      { file: "02-medicube-collagen-glow", name: "MEDICUBE Collagen Glow", price: 3900, cat: "العناية بالبشرة", desc: "تركيبة كولاجين لإشراقة ومرونة البشرة." },
+      { file: "03-celimax", name: "CELIMAX", price: 3100, cat: "العناية بالبشرة", desc: "عناية مركزة لتهدئة وتوازن البشرة." },
+      { file: "04-retinol-shot", name: "RETINOL SHOT", price: 2900, cat: "العناية بالبشرة", desc: "سيروم ريتينول لتحسين ملمس البشرة وتجديدها." },
+      { file: "05-acm-azene", name: "ACM - AZENE", price: 2500, cat: "العناية بالبشرة", desc: "عناية مستهدفة للبشرة المعرضة للشوائب والاحمرار." },
+      { file: "06-numbuzin-retinol", name: "NUMBUZIN NAD+ Retinol 9", price: 3300, cat: "العناية بالبشرة", desc: "سيروم وكريم عيون متطور لشد البشرة وتجديدها." },
+      { file: "07-numbuzin-bio", name: "NUMBUZIN NAD+ BIO", price: 3500, cat: "العناية بالبشرة", desc: "سيروم حيوي لتعزيز نضارة البشرة." },
+      { file: "09-skimore", name: "SKIMOREM", price: 3000, cat: "الحماية من الشمس", desc: "حماية وترطيب يومي للبشرة." },
+      { file: "11-medicube-deep-vita", name: "MEDICUBE Deep Vita", price: 3800, cat: "العناية بالبشرة", desc: "عناية عميقة بالفيتامينات لتوحيد اللون." },
+      { file: "12-medicube-kojic", name: "MEDICUBE Kojic", price: 3500, cat: "العناية بالبشرة", desc: "سيروم كوجيك لتقليل التصبغات." },
+      { file: "13-anua-txa4", name: "ANUA TXA 4%", price: 3400, cat: "العناية بالبشرة", desc: "سيروم ترانيكساميك لتصفية آثار البقع." },
+      { file: "14-anua-azelaic", name: "ANUA Azelaic Acid", price: 3400, cat: "العناية بالبشرة", desc: "حمض الأزيليك لتهدئة البشرة الحساسة." },
+      { file: "15-ordinary", name: "The Ordinary", price: 2800, cat: "العناية بالبشرة", desc: "تركيبة فعالة للعناية اليومية بالبشرة." },
+      { file: "16-laroche", name: "La Roche-Posay", price: 3200, cat: "العناية بالبشرة", desc: "عناية طبية موثوقة للبشرة الحساسة." },
+      { file: "17-medicube-pdrn-pink", name: "MEDICUBE PDRN Pink", price: 3600, cat: "العناية بالبشرة", desc: "سيروم PDRN لترطيب عميق ولمعان صحي." },
+      { file: "18-dr-althea", name: "Dr. Althea 345 Relief Cream", price: 3100, cat: "العناية بالبشرة", desc: "كريم مهدئ ومجدد لحاجز البشرة." },
+      { file: "19-dr-melaxin", name: "Dr. Melaxin", price: 3300, cat: "العناية بالبشرة", desc: "عناية مركزة لتحسين مظهر البشرة." },
+      { file: "20-hismile", name: "Hismile", price: 2500, cat: "الباكات والعروض", desc: "منتج عناية مميز ضمن تشكيلة المتجر." },
+      { file: "21-avene-cicalfate", name: "Avène Cicalfate", price: 2700, cat: "العناية بالبشرة", desc: "كريم ترميم وتهدئة للبشرة الجافة والمتهيجة." },
+      { file: "22-centella-skin1004", name: "Centella SKIN1004", price: 2900, cat: "العناية بالبشرة", desc: "خلاصة السنتيلا لتهدئة وترطيب البشرة." },
+      { file: "23-beauty-of-joseon", name: "Beauty of Joseon", price: 2900, cat: "العناية بالبشرة", desc: "عناية كورية مستوحاة من الوصفات التقليدية." },
+      { file: "24-arencia-nad", name: "ARENCIA NAD", price: 3100, cat: "العناية بالبشرة", desc: "عناية متوازنة لمرونة البشرة." },
+      { file: "25-arencia-pdrn", name: "ARENCIA PDRN", price: 3100, cat: "العناية بالبشرة", desc: "تركيبة داعمة لتجديد البشرة." },
+      { file: "26-arencia-txa", name: "ARENCIA TXA", price: 3100, cat: "العناية بالبشرة", desc: "عناية لتوحيد مظهر البشرة." },
+      { file: "27-arencia-vitc", name: "ARENCIA Vit C", price: 2900, cat: "العناية بالبشرة", desc: "فيتامين C لإشراقة طبيعية." },
+      { file: "28-mixa-250", name: "Mixa Lait Corps 250 ml", price: 1800, cat: "العناية بالجسم", desc: "حليب للجسم مضاد للجفاف (Peaux sèches) — 250 ml." },
+      { file: "29-mixa-400", name: "Mixa Lait Corps 400 ml", price: 2800, cat: "العناية بالجسم", desc: "حليب مرمم للجسم (Peaux extra-sèches) — 400 ml." },
+      { file: "30-nivea-lait", name: "Nivea Lait Corps", price: 2000, cat: "العناية بالجسم", desc: "حليب للجسم لترطيب يدوم طويلاً." },
+      { file: "31-medicube-pdrn-eye-cream", name: "MEDICUBE PDRN Pink Peptide Eye Cream", price: 3400, cat: "العناية بالبشرة", desc: "كريم عيون ببتيد PDRN لترطيب وشد محيط العين." },
+      { file: "32-medicube-pdrn-serum", name: "MEDICUBE PDRN Pink Peptide Serum", price: 3600, cat: "العناية بالبشرة", desc: "سيروم PDRN الوردي بالببتيدات لنضارة ومرونة البشرة." },
+      { file: "33-celimax-retinal-shot", name: "CELIMAX Retinal Shot Tightening Booster", price: 3200, cat: "العناية بالبشرة", desc: "معزز ريتينال لشد البشرة وتحسين ملمسها." }
+    ];
+
+    const WILAYAS = [
+      { code: "01", name: "أدرار", home: 1200, desk: 750 },
+      { code: "02", name: "الشلف", home: 700, desk: 400 },
+      { code: "03", name: "الأغواط", home: 900, desk: 500 },
+      { code: "04", name: "أم البواقي", home: 600, desk: 400 },
+      { code: "05", name: "باتنة", home: 600, desk: 400 },
+      { code: "06", name: "بجاية", home: 600, desk: 350 },
+      { code: "07", name: "بسكرة", home: 700, desk: 450 },
+      { code: "08", name: "بشار", home: 1200, desk: 550 },
+      { code: "09", name: "البليدة", home: 600, desk: 350 },
+      { code: "10", name: "البويرة", home: 600, desk: 400 },
+      { code: "11", name: "تمنراست", home: 1200, desk: 1050 },
+      { code: "12", name: "تبسة", home: 700, desk: 450 },
+      { code: "13", name: "تلمسان", home: 700, desk: 400 },
+      { code: "14", name: "تيارت", home: 700, desk: 400 },
+      { code: "15", name: "تيزي وزو", home: 600, desk: 400 },
+      { code: "16", name: "الجزائر", home: 600, desk: 400 },
+      { code: "17", name: "الجلفة", home: 900, desk: 500 },
+      { code: "18", name: "جيجل", home: 600, desk: 400 },
+      { code: "19", name: "سطيف", home: 600, desk: 400 },
+      { code: "20", name: "سعيدة", home: 700, desk: 400 },
+      { code: "21", name: "سكيكدة", home: 600, desk: 400 },
+      { code: "22", name: "سيدي بلعباس", home: 700, desk: 400 },
+      { code: "23", name: "عنابة", home: 600, desk: 400 },
+      { code: "24", name: "قالمة", home: 600, desk: 400 },
+      { code: "25", name: "قسنطينة", home: 400, desk: 200 },
+      { code: "26", name: "المدية", home: 600, desk: 400 },
+      { code: "27", name: "مستغانم", home: 700, desk: 450 },
+      { code: "28", name: "المسيلة", home: 600, desk: 450 },
+      { code: "29", name: "معسكر", home: 700, desk: 450 },
+      { code: "30", name: "ورقلة", home: 1000, desk: 600 },
+      { code: "31", name: "وهران", home: 700, desk: 450 },
+      { code: "32", name: "البيض", home: 900, desk: 600 },
+      { code: "33", name: "إليزي", home: 1200, desk: 1050 },
+      { code: "34", name: "برج بوعريريج", home: 600, desk: 400 },
+      { code: "35", name: "بومرداس", home: 600, desk: 400 },
+      { code: "36", name: "الطارف", home: 600, desk: 400 },
+      { code: "37", name: "تندوف", home: 1200, desk: 750 },
+      { code: "38", name: "تيسمسيلت", home: 600, desk: 450 },
+      { code: "39", name: "الوادي", home: 1000, desk: 600 },
+      { code: "40", name: "خنشلة", home: 600, desk: 400 },
+      { code: "41", name: "سوق أهراس", home: 600, desk: 400 },
+      { code: "42", name: "تيبازة", home: 600, desk: 400 },
+      { code: "43", name: "ميلة", home: 600, desk: 400 },
+      { code: "44", name: "عين الدفلى", home: 700, desk: 400 },
+      { code: "45", name: "النعامة", home: 900, desk: 600 },
+      { code: "46", name: "عين تموشنت", home: 700, desk: 400 },
+      { code: "47", name: "غرداية", home: 1000, desk: 600 },
+      { code: "48", name: "غليزان", home: 700, desk: 400 },
+      { code: "49", name: "تيميمون", home: 1200, desk: 800 },
+      { code: "51", name: "أولاد جلال", home: 800, desk: 500 },
+      { code: "52", name: "بني عباس", home: 1200, desk: 1200 },
+      { code: "53", name: "عين صالح", home: 1200, desk: 1050 },
+      { code: "55", name: "تقرت", home: 1000, desk: 600 },
+      { code: "56", name: "جانت", home: 1200, desk: 1200 },
+      { code: "57", name: "المغير", home: 1000, desk: 1000 },
+      { code: "58", name: "المنيعة", home: 1000, desk: 600 }
+    ];
+
+    let activeCategory = "الكل";
+    let selectedProduct = PRODUCTS[0];
+
+    function buildImageCandidates(file) {
+      const bases = [file, file.toLowerCase()];
+      const uniqueBases = [...new Set(bases)];
+      const urls = [];
+      for (const b of uniqueBases) {
+        for (const ext of IMG_EXTS) {
+          urls.push(`./images/${b}${ext}?v=${BUILD_VERSION}`);
+        }
+      }
+      return urls;
+    }
+
+    function setSmartImage(img, file) {
+      const candidates = buildImageCandidates(file);
+      let idx = 0;
+      img.dataset.file = file;
+      img.onerror = () => {
+        idx += 1;
+        if (idx < candidates.length) {
+          img.src = candidates[idx];
+        } else {
+          img.onerror = null;
+          if (file !== "00-logo") {
+            img.src = `./images/00-logo.jpg?v=${BUILD_VERSION}`;
+          }
+        }
+      };
+      img.src = candidates[0];
+    }
+
+    function initLogos() {
+      ["headerLogo", "heroLogo"].forEach((id) => {
+        const el = document.getElementById(id);
+        setSmartImage(el, "00-logo");
+      });
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoriesBar");
+      bar.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-btn ${cat === activeCategory ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderCategories();
+          renderProducts();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const list = activeCategory === "الكل"
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.cat === activeCategory);
+
+      grid.innerHTML = "";
+      if (!list.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px;">لا توجد منتجات في هذا القسم حالياً.</p>`;
+        return;
+      }
+
+      list.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const wrap = document.createElement("div");
+        wrap.className = "img-wrap";
+        const img = document.createElement("img");
+        img.alt = p.name;
+        img.loading = "lazy";
+        setSmartImage(img, p.file);
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = p.cat;
+        wrap.append(img, badge);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+        body.innerHTML = `
+          <div class="card-title">${p.name}</div>
+          <div class="card-price">${p.price.toLocaleString()} د.ج</div>
+          <div class="card-actions">
+            <button class="btn btn-order" type="button">اطلب الآن</button>
+            <button class="btn btn-details" type="button">التفاصيل</button>
+          </div>
+        `;
+        body.querySelector(".btn-order").onclick = () => openOrder(p);
+        body.querySelector(".btn-details").onclick = () => openDetails(p);
+
+        card.append(wrap, body);
+        grid.appendChild(card);
+      });
+    }
+
+    function initWilayas() {
+      const sel = document.getElementById("wilayaSelect");
+      sel.innerHTML = "";
+      WILAYAS.forEach((w) => {
+        const opt = document.createElement("option");
+        opt.value = w.code;
+        opt.textContent = `${w.code} - ${w.name}`;
+        if (w.code === "25") opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function openDetails(p) {
+      selectedProduct = p;
+      document.getElementById("detTitle").textContent = p.name;
+      setSmartImage(document.getElementById("detImg"), p.file);
+      document.getElementById("detDesc").textContent = p.desc;
+      document.getElementById("detPrice").textContent = `${p.price.toLocaleString()} د.ج`;
+      document.getElementById("detOrderBtn").onclick = () => {
+        closeDetails();
+        openOrder(p);
+      };
+      const msg = encodeURIComponent(`مرحباً Qween of Beaute، أود الاستفسار عن: ${p.name} (${p.price} د.ج)`);
+      document.getElementById("detWaBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+      document.getElementById("detailsModal").classList.add("open");
+    }
+
+    function closeDetails() {
+      document.getElementById("detailsModal").classList.remove("open");
+    }
+
+    function openOrder(p) {
+      selectedProduct = p;
+      document.getElementById("orderTitle").textContent = `طلب: ${p.name}`;
+      document.getElementById("qty").value = 1;
+      updateSummary();
+      document.getElementById("orderModal").classList.add("open");
+    }
+
+    function closeOrder() {
+      document.getElementById("orderModal").classList.remove("open");
+    }
+
+    function getShippingInfo() {
+      const code = document.getElementById("wilayaSelect").value;
+      const type = document.getElementById("deliveryType").value;
+      const w = WILAYAS.find((item) => item.code === code) || WILAYAS.find((item) => item.code === "25");
+      const cost = type === "home" ? w.home : w.desk;
+      return { w, type, cost };
+    }
+
+    function updateSummary() {
+      const qty = Math.max(1, Number(document.getElementById("qty").value) || 1);
+      const itemsTotal = selectedProduct.price * qty;
+      const { cost } = getShippingInfo();
+      const box = document.getElementById("orderSummary");
+      const msg = encodeURIComponent(`مرحباً Qween of Beaute، أريد طلب: ${selectedProduct.name}`);
+      document.getElementById("modalDirectWa").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
+      box.innerHTML = `
+        <div>المنتجات (${qty}): <strong>${itemsTotal.toLocaleString()} د.ج</strong></div>
+        <div>التوصيل: <strong>${cost.toLocaleString()} د.ج</strong></div>
+        <div>المجموع الكلي: <strong>${(itemsTotal + cost).toLocaleString()} د.ج</strong></div>
+      `;
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const commune = document.getElementById("commune").value.trim();
+      const qty = Math.max(1, Number(document.getElementById("qty").value) || 1);
+      const itemsTotal = selectedProduct.price * qty;
+      const { w, type, cost } = getShippingInfo();
+
+      const deliveryLabel = type === "home" ? "توصيل للمنزل (À domicile)" : "مكتب التوصيل (Stop Desk)";
+      const lines = [
+        "طلب جديد — Qween of Beaute",
+        `المنتج: ${selectedProduct.name}`,
+        `القسم: ${selectedProduct.cat}`,
+        `الكمية: ${qty}`,
+        `سعر المنتجات: ${itemsTotal} د.ج`,
+        `الاسم واللقب: ${firstName} ${lastName}`,
+        `الهاتف: ${phone}`,
+        `الولاية: ${w.code} - ${w.name}`,
+        `البلدية / العنوان: ${commune}`,
+        `نوع التوصيل: ${deliveryLabel}`,
+        `سعر التوصيل: ${cost} د.ج`,
+        `المجموع الكلي: ${itemsTotal + cost} د.ج`
+      ];
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function scrollToGrid() {
+      document.getElementById("categoriesBar").scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".overlay").forEach((overlay) => {
+      overlay.addEventListener("click", (e) => {
+        if (e.target === overlay) overlay.classList.remove("open");
+      });
+    });
+
+    initLogos();
+    renderCategories();
+    initWilayas();
+    renderProducts();
+  </script>
+</body>
+</html>
